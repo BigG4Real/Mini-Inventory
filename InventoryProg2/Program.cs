@@ -5,7 +5,7 @@ Character player = new();
 if(File.Exists("SaveFileInventory.json")&& File.ReadAllBytes("SaveFileInventory.json").Length >0)
     Save.SaveFileInventory = JsonSerializer.Deserialize<List<string>>(File.ReadAllText($"SaveFileInventory.json"));
 
-if(Save.SaveFileInventory.Count != 0)
+if(Save.SaveFileInventory != null && Save.SaveFileInventory.Count != 0)
 {
     void NewGameQuestion()
     {
